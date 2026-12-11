@@ -86,4 +86,33 @@ theorem shift_x_injective {L : Nat} (v : Fin L → Int × Int × Int)
           have hx' : xi = xj := by omega
           rw [hx', hy, hz]
 
+/-- Combinatorial core of Lemma 3.2(iv) (Turn-Edge Multiplicity ≤ 2):
+    For any injective vertex sequence `v : Fin L → α` (self-avoiding walk) and any
+    undirected edge `{u, u'}` (represented as two endpoints `u, u' : α`), if three
+    indices `i, j, k : Fin L` all satisfy `v t = u ∨ v t = u'`, then at least two
+    of `i, j, k` must coincide. Hence every non-path edge is incident to at most 2
+    turns in `S(γ)`. -/
+theorem edge_endpoint_pigeonhole_two {L : Nat} {α : Type}
+    (v : Fin L → α) (hsaw : ∀ a b : Fin L, v a = v b → a = b)
+    (u u' : α) (i j k : Fin L)
+    (hi : v i = u ∨ v i = u')
+    (hj : v j = u ∨ v j = u')
+    (hk : v k = u ∨ v k = u') :
+    i = j ∨ i = k ∨ j = k := by
+  cases hi with
+  | inl hiu =>
+    cases hj with
+    | inl hju => exact Or.inl (hsaw i j (hiu.trans hju.symm))
+    | inr hju' =>
+      cases hk with
+      | inl hku => exact Or.inr (Or.inl (hsaw i k (hiu.trans hku.symm)))
+      | inr hku' => exact Or.inr (Or.inr (hsaw j k (hju'.trans hku'.symm)))
+  | inr hiu' =>
+    cases hj with
+    | inl hju =>
+      cases hk with
+      | inl hku => exact Or.inr (Or.inr (hsaw j k (hju.trans hku.symm)))
+      | inr hku' => exact Or.inr (Or.inl (hsaw i k (hiu'.trans hku'.symm)))
+    | inr hju' => exact Or.inl (hsaw i j (hiu'.trans hju'.symm))
+
 end PercolationBounds.RebatedChords
