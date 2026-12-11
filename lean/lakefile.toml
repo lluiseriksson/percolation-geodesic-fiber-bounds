@@ -1,0 +1,6 @@
+name = "PercolationBounds"
+version = "1.0.0"
+defaultTargets = ["PercolationBounds"]
+
+[[lean_lib]]
+name = "PercolationBounds"

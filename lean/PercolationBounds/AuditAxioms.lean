@@ -1,0 +1,18 @@
+import PercolationBounds
+
+#print axioms PercolationBounds.CollatzWielandt.subeigen_contraction
+#print axioms PercolationBounds.CollatzWielandt.strict_power_lt
+#print axioms PercolationBounds.RebatedChords.rebated_single_overlap_bound
+#print axioms PercolationBounds.RebatedChords.double_overlap_bound
+#print axioms PercolationBounds.RebatedChords.site_sqrt_ceiling_sound
+#print axioms PercolationBounds.RebatedChords.shift_x_injective
+#print axioms PercolationBounds.PosetCoupling.monotone_coupling_upper_set_domination
+#print axioms PercolationBounds.PosetCoupling.kw_isotropic_T
+#print axioms PercolationBounds.PosetCoupling.kw_aniso_FCC
+#print axioms PercolationBounds.PosetCoupling.kw_aniso_Z8
+#print axioms PercolationBounds.PosetCoupling.kw_nofiber_Z5
+#print axioms PercolationBounds.PosetCoupling.kw_nofiber_Z6
+#print axioms PercolationBounds.KernelCertificates.z3_bond_m4_exponential_decay
+#print axioms PercolationBounds.KernelCertificates.bcc_z4_dominates_tri
+#print axioms PercolationBounds.KernelCertificates.d4_dominates_tri
+#print axioms PercolationBounds.KernelCertificates.triNuUB_valid_upper_bound

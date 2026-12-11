@@ -1,0 +1,43 @@
+name: Verify Percolation Bounds
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-zero-float-and-cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run standalone zero-float rational verifier
+        run: python3 -u scripts/verify_zero_float.py
+      - name: Run hostile pytest suite (-W error)
+        run: pytest -W error -v tests/test_percolation_bounds.py
+      - name: Compile C++17 exact __int128 certifier
+        run: g++ -O3 -fopenmp -Wall -Wextra -Wno-unused-result cpp/certify_lower_bounds.cpp -o /tmp/certify_lower_bounds
+
+  lean4-formal-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build PercolationBounds and audit axioms (0 sorry, 0 Classical.choice)
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean -DwarningAsError=true PercolationBounds/AuditAxioms.lean > /tmp/axioms.txt
+          cat /tmp/axioms.txt
+          if grep -E "sorryAx|Classical\.choice|Lean\.ofReduceBool|Lean\.trustCompiler" /tmp/axioms.txt; then
+            echo "FORBIDDEN AXIOM DETECTED!"
+            exit 1
+          fi

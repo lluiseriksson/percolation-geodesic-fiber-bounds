@@ -1,0 +1,8 @@
+[
+  {"id": "Z3_bond_M4_lean", "M": 4, "N": 22, "p_num": 4271, "p_den": 20000, "p_val": 0.2135500, "float_lo": 0.2135568, "max_ratio": 0.999969641, "exact_violations": 0},
+  {"id": "BCC_bond_M8", "M": 8, "N": 112234, "p_num": 3137, "p_den": 20000, "p_val": 0.1568500, "float_lo": 0.1569290, "max_ratio": 0.999517091, "exact_violations": 0},
+  {"id": "FCC_bond_M6", "M": 6, "N": 32835, "p_num": 259, "p_den": 2500, "p_val": 0.1036000, "float_lo": 0.1036549, "max_ratio": 0.999502234, "exact_violations": 0},
+  {"id": "Z4_bond_M9", "M": 9, "N": 126348, "p_num": 2997, "p_den": 20000, "p_val": 0.1498500, "float_lo": 0.1498977, "max_ratio": 0.999688445, "exact_violations": 0},
+  {"id": "Z3_site_M11", "M": 11, "N": 691019, "p_num": 317, "p_den": 1250, "p_val": 0.2536000, "float_lo": 0.2536895, "max_ratio": 0.999663489, "exact_violations": 0},
+  {"id": "Z3_bond_M11", "M": 11, "N": 2643440, "p_num": 4401, "p_den": 20000, "p_val": 0.2200500, "float_lo": 0.2201138, "max_ratio": 0.999725734, "exact_violations": 0}
+]
